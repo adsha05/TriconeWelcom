@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 
 /* ─── DESIGN TOKENS ──────────────────────────────────────────────────────────── */
 // Teal gradient: #2DCFB3 → #0AB5D4 (matches logo)
 // Light theme: white/near-white backgrounds, near-black text
 
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@700;800;900&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -382,18 +382,56 @@ const Icon = {
 };
 
 /* ─── LOGO ───────────────────────────────────────────────────────────────────── */
-function TriconeLogo({ size = 32 }) {
+function TriconeLogo({ height = 36 }) {
+  const gradientId = useId();
+  const width = height * (860 / 160);
+
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 860 160"
+      role="img"
+      aria-label="Tricone SaaS logo with perfectly centered त्र"
+      width={width}
+      height={height}
+      style={{ display: "block", flexShrink: 0, maxWidth: "100%" }}
+    >
       <defs>
-        <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#2DCFB3"/>
-          <stop offset="100%" stopColor="#0AB5D4"/>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#4EC42D" />
+          <stop offset="100%" stopColor="#2DC4A6" />
         </linearGradient>
       </defs>
-      <rect width="100" height="100" rx="22" fill="url(#tg)"/>
-      <path d="M50 20L75 65H25L50 20Z" fill="white" opacity="0.9"/>
-      <path d="M35 65L50 40L65 65H35Z" fill="white" opacity="0.4"/>
+
+      <rect x="40" y="20" width="120" height="120" rx="32" fill={`url(#${gradientId})`} />
+
+      <text
+        x="100"
+        y="110"
+        textAnchor="middle"
+        fontSize="104"
+        fontWeight="900"
+        fill="#FFFFFF"
+        style={{
+          fontFamily:
+            "'Noto Sans Devanagari','Hind','Mukta','Mangal','Devanagari Sangam MN',sans-serif",
+        }}
+      >
+        त्र
+      </text>
+
+      <text
+        x="180"
+        y="110"
+        textAnchor="start"
+        fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        fontWeight="800"
+        fontSize="92"
+        fill="#0F172A"
+        letterSpacing="-2.5"
+      >
+        Tricone
+      </text>
     </svg>
   );
 }
@@ -445,9 +483,8 @@ function Nav() {
     }}>
       <div style={{ maxWidth: 1120, margin: "0 auto", width: "100%", display: "flex", alignItems: "center", gap: 0 }}>
         {/* Logo */}
-        <a href="#" style={{ display: "flex", alignItems: "center", gap: 9, textDecoration: "none", marginRight: "auto" }}>
-          <TriconeLogo size={28} />
-          <span style={{ fontSize: 17, fontWeight: 800, color: "var(--ink)", letterSpacing: "-0.5px" }}>Tricone</span>
+        <a href="#" style={{ display: "flex", alignItems: "center", textDecoration: "none", marginRight: "auto" }}>
+          <TriconeLogo height={30} />
         </a>
 
         {/* Desktop links */}
@@ -648,7 +685,7 @@ function Hero() {
             </h1>
 
             <p className="body-xl" style={{ marginBottom: 36, maxWidth: 440 }}>
-              Tricone evaluates product decisions using your metrics, user signals, and team capacity — so teams stop shipping on instinct.
+              Tricone supports product decisions as they evolve, with follow-ups, corrections, live changes, and team discussion built in, so teams get continuous intelligence instead of a one-off AI answer.
             </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -951,15 +988,15 @@ function HowItWorks() {
       num: "04",
       actor: "Tricone",
       actorColor: "var(--teal-dark)",
-      title: "Tracks the outcome.",
-      body: "After the sprint, Tricone checks back automatically. Did it ship? Did it hit the success criteria? The model improves with every decision.",
+      title: "Stays in the loop.",
+      body: "When priorities shift, new signals arrive, or the team changes course, Tricone re-checks the decision, surfaces corrections, and keeps the recommendation current.",
       preview: (
         <div style={{ padding: "16px 18px", background: "var(--bg2)", border: "1.5px solid var(--border)", borderRadius: 12 }}>
-          <div className="mono" style={{ marginBottom: 10, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em" }}>Outcome Check — Day 14</div>
+          <div className="mono" style={{ marginBottom: 10, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em" }}>Live Recheck — Today</div>
           {[
-            { label: "Accounts converted", val: "3 of 4", good: true },
-            { label: "ARR recovered", val: "$48k", good: true },
-            { label: "Decision accuracy", val: "+5%", good: true },
+            { label: "New enterprise signals", val: "+2 accounts", good: true },
+            { label: "Capacity change", val: "-1 engineer", good: true },
+            { label: "Updated recommendation", val: "Build now", good: true },
           ].map((item, i) => (
             <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderBottom: i < 2 ? "1px solid var(--border)" : "none" }}>
               <span style={{ fontSize: 13, color: "var(--ink4)" }}>{item.label}</span>
@@ -986,7 +1023,7 @@ function HowItWorks() {
           <span className="label">How it works</span>
           <h2 className="h2" style={{ marginBottom: 14 }}>You ask. Tricone does the rest.</h2>
           <p className="body-lg" style={{ maxWidth: 520, margin: "0 auto" }}>
-            One question from you triggers a full evaluation loop — scoring, recommendation, and outcome tracking — all automatic.
+            One question starts a continuous decision loop: scoring, recommendation, follow-up analysis, live corrections, and ongoing discussion as the situation changes.
           </p>
         </div>
 
@@ -1144,9 +1181,9 @@ function WhatYouGet() {
       dot: "#7C3AED",
       bg: "rgba(124,58,237,0.07)",
       border: "rgba(124,58,237,0.2)",
-      title: "Execution Plan",
-      desc: "A sprint-ready breakdown of what needs to happen, who owns it, and what success looks like.",
-      example: "Sprint 1: Auth layer + SAML. Day-14 checkpoint: 3 accounts converted.",
+      title: "Live Decision Loop",
+      desc: "Follow-ups, corrections, re-scoring, and live analysis as priorities, signals, and constraints change.",
+      example: "Mid-sprint update: confidence drops to 71. Delay API v2. Unblock SSO first.",
     },
   ];
 
@@ -1159,12 +1196,12 @@ function WhatYouGet() {
             <span className="label">What you get</span>
             <h2 className="h2" style={{ marginBottom: 18 }}>What Tricone gives you.</h2>
             <p className="body-lg" style={{ marginBottom: 28 }}>
-              Every decision returns four structured outputs — not a chat response, not a summary. A brief your team can act on.
+              Every decision returns four structured outputs that stay live as the decision evolves, not a static chat response your team forgets after one answer.
             </p>
             <div style={{ padding: "16px 20px", background: "white", border: "1.5px solid var(--border)", borderRadius: 14 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: "var(--ink)", marginBottom: 8 }}>Why this matters</div>
               <p className="body">
-                Most AI tools return text. Tricone returns a structured decision artifact — something you can share with your team, reference in a sprint, and compare against the outcome two weeks later.
+                Most AI PM tools answer a single prompt. Tricone stays with the decision through follow-ups, corrections, live analysis, and team discussion, so the intelligence stays useful after the first response.
               </p>
             </div>
           </div>
@@ -1362,9 +1399,8 @@ function Footer() {
         <div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", gap: 48, marginBottom: 48 }} className="two-col">
           {/* Brand */}
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 14 }}>
-              <TriconeLogo size={28} />
-              <span style={{ fontSize: 17, fontWeight: 800, color: "var(--ink)", letterSpacing: "-0.5px" }}>Tricone</span>
+            <div style={{ display: "flex", alignItems: "center", marginBottom: 14 }}>
+              <TriconeLogo height={32} />
             </div>
             <p className="body" style={{ maxWidth: 200, marginBottom: 20 }}>
               AI-assisted decision evaluation for product teams.
