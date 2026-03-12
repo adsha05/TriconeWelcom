@@ -685,7 +685,7 @@ function Hero() {
             </h1>
 
             <p className="body-xl" style={{ marginBottom: 36, maxWidth: 440 }}>
-              Tricone supports product decisions as they evolve, with follow-ups, corrections, live changes, and team discussion built in, so teams get continuous intelligence instead of a one-off AI answer.
+              Tricone gives product teams continuous decision intelligence, updating recommendations as inputs change, tradeoffs emerge, and teams iterate, instead of stopping at a single AI response.
             </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
