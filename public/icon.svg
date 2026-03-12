@@ -1,0 +1,62 @@
+<svg
+  id="SvgjsSvg1001"
+  width="288"
+  height="288"
+  xmlns="http://www.w3.org/2000/svg"
+  version="1.1"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:svgjs="http://svgjs.com/svgjs"
+>
+  <defs id="SvgjsDefs1002"></defs>
+  <g id="SvgjsG1008" transform="matrix(1,0,0,1,0.000979248046874659,0.132663629150386)">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="Tricone SaaS logo with perfectly centered त्र"
+      viewBox="0 0 860 160"
+      width="288"
+      height="288"
+    >
+      <defs>
+        <linearGradient id="a" x1="0" x2="140" y1="0" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#66ccff" class="svgShape stopColor4ec42d-2"></stop>
+          <stop offset="100%" stop-color="#2dc4a0" class="svgShape stopColor2dc4a6-3"></stop>
+        </linearGradient>
+      </defs>
+      <rect
+        width="120"
+        height="120"
+        x="40"
+        y="20"
+        fill="url(#a)"
+        rx="32"
+        class="svgShape colorgradient-4 selectable"
+      ></rect>
+      <text
+        x="100"
+        y="110"
+        fill="#ffffff"
+        font-family="'Noto Sans Devanagari','Hind','Mukta','Mangal','Devanagari Sangam MN',sans-serif"
+        font-size="104"
+        font-weight="900"
+        text-anchor="middle"
+        class="svgShape colorffffff-5 selectable"
+        svgjs:data="{&quot;leading&quot;:&quot;1.3&quot;}"
+      >
+        त्र
+      </text>
+      <text
+        x="180"
+        y="110"
+        fill="#0f172a"
+        font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="92"
+        font-weight="800"
+        letter-spacing="-2.5"
+        class="svgShape color0f172a-6 selectable"
+        svgjs:data="{&quot;leading&quot;:&quot;1.3&quot;}"
+      >
+        Tricone
+      </text>
+    </svg>
+  </g>
+</svg>
